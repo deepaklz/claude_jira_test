@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "dist" }
+    }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "env": {
+    "VITE_JIRA_CLOUD_ID": "@jira_cloud_id",
+    "VITE_JIRA_BASE_URL": "@jira_base_url",
+    "VITE_JIRA_API_TOKEN": "@jira_api_token",
+    "VITE_JIRA_EMAIL": "@jira_email"
+  }
+}
